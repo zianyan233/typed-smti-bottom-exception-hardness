@@ -1,5 +1,7 @@
 # A Single Bottom Exception Makes Typed Max SMTI W[1]-Hard
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25122947.svg)](https://doi.org/10.5281/zenodo.25122947)
+
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1-4B5563)](lean/lean-toolchain)
 
 **Research note.** In a typed marriage market, let each person move at most one acceptable candidate to the very bottom of their list. **Finding a maximum-cardinality weakly stable matching is W[1]-hard** in the total number of types. Already deciding whether everyone can be matched is W[1]-hard, even when only women use exceptions.
