@@ -1,0 +1,9 @@
+Market
+Tallies
+Capacities
+Compare
+Clique
+Padding
+Cardinality
+Coverage
+Reduction

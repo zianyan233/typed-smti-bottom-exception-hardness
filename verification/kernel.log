@@ -1,0 +1,54 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+CHECK Market
+CHECK Tallies
+CHECK Capacities
+CHECK Compare
+CHECK Clique
+CHECK Padding
+CHECK Cardinality
+CHECK Coverage
+CHECK Reduction
+CHECK Audit
+'Bottom.Layout.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.reciprocalBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.strict_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.count_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.card_test_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.choose_lows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.card_people' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.selector_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.slot_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.low_must_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.capacity_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.arrange_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.arrange_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.arranged_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.capacity_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.System.weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.System.holds_of_both' depends on axioms: [propext, Quot.sound]
+'Bottom.System.tight' depends on axioms: [propext, Quot.sound]
+'Bottom.System.test_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.System.quotas_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.System.comparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.off_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.holds_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.holds_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.has_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.type_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.options_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.certified_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Graph.padded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.full_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.nonempty_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Layout.base_and_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.populated_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.male_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Source.female_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Graph.full_size_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottom.Graph.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

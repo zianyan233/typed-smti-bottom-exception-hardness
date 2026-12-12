@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt}
+\definecolor{ink}{HTML}{142B42}
+\definecolor{teal}{HTML}{006765}
+\definecolor{slate}{HTML}{526474}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={A Single Bottom Exception Makes Typed Max SMTI W[1]-Hard},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Research note in parameterized complexity},
+  pdfkeywords={stable matching, ties, incomplete lists, types, W[1]-hardness}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}TYPED STABLE MATCHING}
+\fancyhead[R]{\small\sffamily\color{slate}Yuanhongde Wang}
+\fancyfoot[L]{\small\sffamily\color{slate}Research note\quad\textbar\quad 12 December 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\start}[2]{\noindent{\sffamily\color{teal}\small\bfseries #1}\par
+\noindent{\sffamily\color{ink}\Large\bfseries #2}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_{\infty}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\raggedbottom
+\begin{document}
+
+{\small\sffamily\bfseries\color{teal}MATCHING UNDER PREFERENCES\quad / \quad PARAMETERIZED COMPLEXITY}\par
+\vspace{5pt}
+{\LARGE\sffamily\bfseries\color{ink}A Single Bottom Exception Makes\\[3pt]
+Typed Max SMTI W[1]-Hard\par}
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small\sffamily ORCID 0009-0002-0915-1481}
+\par\medskip
+
+\textbf{Abstract.}
+In a typed stable marriage market, an individual can demote at most one
+acceptable partner to the bottom of the list. We prove that deciding
+whether a perfect weakly stable matching exists is W[1]-hard in the
+number of types. One-sided demotions suffice. A low private position
+selects one man from each group; the number of women who name him then
+controls how many low positions can be filled in a comparison market.
+Two opposite comparisons enforce equality of integer labels.
+
+\topic{Model.}
+Max SMTI asks for a maximum-cardinality weakly stable matching in a
+bipartite market with ties and incomplete lists. An acceptable pair may
+match; an agent prefers any acceptable partner to being unmatched.
+A pair blocks precisely when both strictly prefer one another to their
+current assignments. A matching is weakly stable if it has no blocking
+pair.
+
+Each side is partitioned into types. A type has a common weak order over
+some opposite types. Candidates within any one type are tied, except
+that each agent may demote one named candidate to a singleton last rank
+among the acceptable partners. The parameter is the total number of
+types on both sides, not the number of names. The partition, base orders
+and names are supplied.
+
+\topic{Theorem.}
+For \emph{(1,Bottom)-Exception-Typed Max SMTI}, already the decision
+problem of attaining a perfect weakly stable matching is W[1]-hard in
+the total number of types. All lists can be nonempty, all acceptability
+reciprocal, and all exceptions confined to women. Every exception moves
+a previously acceptable man strictly below all other acceptable men.
+
+\topic{Scope.}
+This answers the bottom-of-list branch of Dagstuhl 25342,
+Section 4.6~\cite{dag}. Meeks and Rastegari~\cite{mr} proved fixed-parameter
+tractability for one top exception and hardness at a constant number of
+types for two arbitrary exceptions. Their question about one bottom
+exception is different from moving an exception to the bottom of its
+\emph{own type}. We do not classify that variant or claim NP-hardness at
+a fixed number of types.
+
+\topic{Source.}
+Start from parameterized Clique~\cite[Corollary 3.2]{df} with target
+$k\ge3$. Append a disjoint edge to the input graph; it belongs to no
+clique of size $k$. The resulting simple undirected graph has $M$ vertices
+numbered $0,\ldots,M-1$ and a distinguished ordered edge $e_0$. For $k<3$,
+decide directly and output the construction for a triangle or a single
+edge with target three, according to the answer.
+
+\newpage
+\start{01\quad THE REDUCTION}{Encoding choices by the partners of private women}
+
+\topic{Selectors.}
+Use one group for each $(i,j)\in[k]^2$. Its set of options is
+\[
+              P=\{0,\ldots,M-1\}^2\times\{0,1\}.
+\]
+The bit permits duplicate options. In a diagonal group $(i,i)$, option
+$(a,b,z)$ decodes to $(a,a)$. Off the diagonal, the same option decodes
+to $(a,b)$ if it is an ordered edge and to $e_0$ otherwise.
+
+For choices in all groups write $(x_{ij}^0,x_{ij}^1)$ for the decoded
+pair and $v_i$ for the common coordinate in group $(i,i)$. Impose
+\[
+              x_{ij}^0=v_i,\qquad x_{ij}^1=v_j
+              \qquad ((i,j)\in[k]^2).
+\]
+A clique supplies these choices. Conversely, these equations make every
+$(v_i,v_j)$ with $i\ne j$ an ordered edge. The graph is loopless, so the
+vertices are distinct. The diagonal equations are redundant but let
+the construction use the same indexing everywhere.
+
+\topic{Comparison channels.}
+Replace each equation $x=y$ by two channels testing $x\ge y$ and
+$y\ge x$. There are $4k^2$ channels. For a channel, call the two sides
+the left and right roles. Each role has a prescribed owner group and
+a label for each of that group's options.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item For each option of left label $a$, create $M+a$ tester women.
+\item For each option of right label $b$, create $2M-b$ tester women.
+\end{itemize}
+Each tester names the selector man for the option that generated her.
+The two roles are distinct even if their owner groups coincide. The
+number $D_c$ of testers in channel $c$ satisfies $4M\le D_c\le8M^3$:
+each role contributes between $M$ and $2M$ testers for each of
+$2M^2\ge2$ options.
+
+\topic{Agents and lists.}
+Each group has one selector man per option, $|P|-1$ private high women
+and one private low woman. In each channel $c$, create $D_c-3M$ high
+slot men and $3M$ low slot men. All classes are nonempty. The following
+are all the acceptable partners, in descending order, with each class
+tied. The last row displays the base order before the one demotion.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}p{.30\linewidth}p{.70\linewidth}@{}}
+\hline
+\textbf{Selector man} & Own private highs $\succ$ all testers of roles owned by his group $\succ$ own private low.\\
+\textbf{Private woman} & All selector men of her group.\\
+\textbf{Slot man} & All testers of his channel.\\
+\textbf{Tester woman} & Own channel's high slots $\succ$ her role's selector men $\succ$ own channel's low slots.\\
+\hline
+\end{tabular}
+\endgroup
+
+Move each tester's named selector to a singleton rank below the low
+slots. This does not change acceptability. Neither the option identities
+nor the names become types.
+
+\newpage
+\start{02\quad CORRECTNESS}{The low slots enforce both directions of an equation}
+
+\topic{Forced structure.}
+In any perfect acceptable matching, every private woman of a group must
+receive a distinct selector man of that group. There are just enough men.
+Call the option assigned to the private low woman \emph{chosen}. All
+testers of each channel must be assigned to the slots of that channel,
+since those men accept nobody else and the two counts agree.
+
+\topic{Blocking pairs.}
+A selector with a private high cannot improve. Every slot man and private
+woman is indifferent among all acceptable partners. A tester at a high
+slot cannot improve either. Hence only a chosen selector and a low-slot
+tester whose role belongs to his group can block. He strictly prefers
+her to his private low. She strictly prefers him to her low slot exactly
+when he is not the man she named. Consequently a perfect matching of
+the forced form is stable \emph{if and only if} each low-slot tester
+names the chosen man of her own role.
+
+\topic{Counting.}
+Let the chosen labels in a channel be $a$ on the left and $b$ on the
+right. The number of testers eligible for a low slot is
+\[
+                        (M+a)+(2M-b)=3M+a-b.
+\]
+Filling all $3M$ low slots requires $a\ge b$. The reverse channel
+requires $b\ge a$. Thus a perfect stable matching gives all the desired
+equations and hence a clique.
+
+Conversely, a clique makes each count exactly $3M$. Place the chosen
+selectors at the private low positions and biject all other selectors
+to their respective private highs. In each channel biject eligible testers
+to low slots and all other testers to high slots. The blocking-pair
+criterion proves stability.
+
+\topic{Size.}
+Each selector group uses three types; every channel uses four. The total
+is $3k^2+4(4k^2)=19k^2$. Each side has at most
+$(2M^2+32M^3)k^2$ agents. Enumerating all agents and their possible pairs
+writes the type data, names and full lists in fixed-parameter time. A
+maximum-cardinality solver decides perfection by comparing its output
+size to one side's size. This proves W[1]-hardness and excludes FPT
+unless FPT $=$ W[1].\hfill$\square$
+
+\topic{Verification.}
+\code{Bottom.Graph.reduction} checks the finite reduction, including
+padding, type counts and the cardinality threshold. The standard hardness
+of Clique and the cost of writing the lists are external to Lean.
+
+{\small\color{slate}Mathematical exploration, drafting and formalization were AI-assisted.
+This note has not been peer reviewed and makes no claim of priority.}
+
+\begingroup\small\raggedright
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{dag} B. Rastegari, T. Fleiner and S. Miyazaki. Stable marriage with groups of
+similar agents. \href{https://doi.org/10.4230/DagRep.15.8.29}{Dagstuhl Reports 15(8)}, Section 4.6, p.~43.
+\bibitem{mr} K. Meeks and B. Rastegari. Solving hard stable matching problems involving
+groups of similar agents. \href{https://doi.org/10.1016/j.tcs.2020.08.017}{Theoretical Computer Science 844 (2020), 171--194}.
+\bibitem{df} R. G. Downey and M. R. Fellows. Fixed-parameter tractability and completeness II:
+On completeness for W[1]. \href{https://homepages.ecs.vuw.ac.nz/~downey/publications/2.pdf}{Theoretical Computer Science 141 (1995), 109--131}.
+\end{thebibliography}\endgroup
+\end{document}
+

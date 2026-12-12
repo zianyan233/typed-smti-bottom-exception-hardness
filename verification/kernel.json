@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Clique-to-matching reduction, quotas, types and size. Complexity classes and runtime are external.",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "v4.33.1",
+  "exit_code": 0,
+  "build_seconds": 19.81,
+  "modules": 10,
+  "named_theorems": 43,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "log_sha256": "3362feff4c9924297c39fd0945f44feadcd183f84ec279114d07c5ab3cac40eb"
+}

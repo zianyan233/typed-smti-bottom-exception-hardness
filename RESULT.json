@@ -1,0 +1,35 @@
+{
+  "status": "SOLVED",
+  "headline": "(1,Bottom)-Exception-Typed Max SMTI is W[1]-hard parameterized by the total number of supplied types, even for one-sided exceptions.",
+  "statement": "The bottom-of-list branch of Dagstuhl 25342 §4.6. No FPT algorithm unless FPT = W[1]. No W[1]-membership, fixed-type NP-hardness or within-type conclusion.",
+  "theorems": [
+    "Bottom.Graph.reduction",
+    "Bottom.Graph.full_size_iff",
+    "Bottom.Source.certified_market",
+    "Bottom.System.comparison_iff",
+    "Bottom.Layout.full_threshold"
+  ],
+  "scope": "Lean proves the combinatorial reduction from every finite simple graph for k≥3. The external Clique hardness and runtime argument are given in the paper.",
+  "external_result": "https://homepages.ecs.vuw.ac.nz/~downey/publications/2.pdf#page=14",
+  "lean_files": [
+    "lean/Market.lean",
+    "lean/Tallies.lean",
+    "lean/Capacities.lean",
+    "lean/Compare.lean",
+    "lean/Clique.lean",
+    "lean/Padding.lean",
+    "lean/Cardinality.lean",
+    "lean/Coverage.lean",
+    "lean/Reduction.lean",
+    "lean/Audit.lean"
+  ],
+  "verify_cmd": "bash verification/verify.sh",
+  "exact_cmd": "python3 -B verification/verify_exact.py",
+  "sat_cmd": "python3 -B verification/audit_sat.py /path/to/cadical /path/to/drat-trim",
+  "typed_bound": "19*k^2",
+  "per_side_bound": "k^2*(2*(n+2)^2+32*(n+2)^3)",
+  "kernel": "verification/kernel.json",
+  "reports": "verification/kernel.log",
+  "exact": "verification/exact.log",
+  "sat": "verification/sat-output.json"
+}

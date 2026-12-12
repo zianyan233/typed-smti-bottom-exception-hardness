@@ -1,0 +1,46 @@
+import Reduction
+
+/-! All public named theorems, including the main reduction. -/
+#print axioms Bottom.Layout.previous
+#print axioms Bottom.Layout.reciprocalBase
+#print axioms Bottom.Layout.reciprocal
+#print axioms Bottom.Layout.strict_last
+#print axioms Bottom.Layout.all_pairs
+#print axioms Bottom.Layout.count_eligible
+#print axioms Bottom.Layout.card_test_bounds
+#print axioms Bottom.Layout.choose_lows
+#print axioms Bottom.Layout.card_people
+#print axioms Bottom.Layout.selector_partner
+#print axioms Bottom.Layout.slot_partner
+#print axioms Bottom.Layout.low_must_name
+#print axioms Bottom.Layout.capacity_necessary
+#print axioms Bottom.Layout.permute
+#print axioms Bottom.Layout.arrange_private
+#print axioms Bottom.Layout.arrange_test
+#print axioms Bottom.Layout.arranged_stable
+#print axioms Bottom.Layout.capacity_sufficient
+#print axioms Bottom.System.weight_bounds
+#print axioms Bottom.System.holds_of_both
+#print axioms Bottom.System.tight
+#print axioms Bottom.System.test_bounds
+#print axioms Bottom.System.quotas_exist
+#print axioms Bottom.System.comparison_iff
+#print axioms Bottom.Source.off_edge
+#print axioms Bottom.Source.holds_from
+#print axioms Bottom.Source.holds_to
+#print axioms Bottom.Source.has_choices
+#print axioms Bottom.Source.type_count
+#print axioms Bottom.Source.options_card
+#print axioms Bottom.Source.many
+#print axioms Bottom.Source.size_bound
+#print axioms Bottom.Source.reduction
+#print axioms Bottom.Source.certified_market
+#print axioms Bottom.Graph.padded_iff
+#print axioms Bottom.Layout.full_threshold
+#print axioms Bottom.Layout.nonempty_lists
+#print axioms Bottom.Layout.base_and_exception
+#print axioms Bottom.Source.populated_slots
+#print axioms Bottom.Source.male_types
+#print axioms Bottom.Source.female_types
+#print axioms Bottom.Graph.full_size_iff
+#print axioms Bottom.Graph.reduction
